@@ -1,0 +1,39 @@
+TODO:Step 1: The Model (Foundation)
+Where you define your database schema, fields, and relationships in models.py.
+
+TODO:Step 2: The Admin (Verification & Configuration)
+Where you expose your models to Django's built-in backend UI. This explicitly involves:
+
+Sub-Step A: Defining the custom admin model (e.g., creating a CustomUserAdmin class to control field organization, list displays, and password handling).
+
+Sub-Step B: Registering your User model alongside that custom admin configuration onto the admin site via admin.site.register().
+
+TODO:Step 3: The Serializer (Translator)
+Where inbound and outbound validation occurs in serializers.py. It converts complex querysets into JSON (serialization) and parses incoming request data back into clean Python dictionaries (deserialization).
+
+TODO:Step 4: The View (Controller)
+Where your business logic lives in views.py. The view acts as the glue that connects your Serializer to the Django ORM (such as executing User.objects.create_user or queryset.filter()).
+
+TODO:Steps 5 & 6: The URLs (Routing)
+The entry points for incoming web requests:
+
+TODO:Step 5 (App URLs): Local routes inside your specific app folder (e.g., store/urls.py) mapping to your individual views.
+
+TODO:Step 6 (Project URLs): The global entry point routing configuration (e.g., ecombackend/urls.py) that hooks all app route collections into the main domain router.
+
+This is the exact, complete sequence for writing clean, modular DRF code! Do you want to dive deeper into Step 3 next and look at how validation works?
+
+Request data
+   ↓
+validate()
+   ↓
+create()
+   ↓
+Saved cart item returned
+
+[User] <─── (One-to-One/Foreign Key) ─── [Cart] ─── (Reverse Foreign Key) ───> [ProductCart Items]
+Cart -> User (Forward): The Cart knows exactly who it belongs to because it likely has a user field directly on it. This is why you can easily grab the email using source="user.email".
+
+Cart -> ProductCart (Reverse): A single Cart can contain many items. The Cart model itself doesn't have a column listing all those items. Instead, the ProductCart table has a column pointing back to the Cart ID.
+
+The Reverse Lookup: Because the link is stored on the item side, Django has to look at the ProductCart table and say: "Find me every single item where the cart_id matches this specific Cart." That specific backward search is what product_cart_set represents.
